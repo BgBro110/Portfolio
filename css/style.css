@@ -2,10 +2,19 @@
    1. Variables
 ===================== */
 :root {
-    --background-color: #1e2129;
-    --primary-color: #b6bbc5;
-    --secondary-color: #9a9fd0;
-    --tetriary-color: #5e6b89;
+    --background-color: #0F172A;
+    --surface-color: #1E293B;
+    --surface-hover: #293548;
+
+    --text-primary: #F8FAFC;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    
+    --accent-primary: #60A5FA;
+    --accent-secondary: #A78BFA;
+
+    --border-color: #334155;
+
 }
 
 /* =====================
@@ -17,7 +26,7 @@ body {
     padding-top: 3rem;
     background-color: var(--background-color);
     text-align: center;
-    color: var(--primary-color);
+    color: var(--text-secondary);
 }
 
 body ul {
@@ -58,7 +67,7 @@ nav {
     margin: auto;
     font-family: sans-serif;
     font-weight: bold;
-    background: #2094f3;
+    background: var(--surface-color);
 }
 
 nav ul {
@@ -72,13 +81,14 @@ nav ul {
 
 nav a {
     text-decoration: none;
-    color: #feffff;
+    color: var(--text-primary);
     padding: 1rem;
     display: block;
 }
 
 nav a:hover {
-    background: #1976d275;
+    color: var(--accent-primary);
+    background: var(--background-color);
 }
 
 /* =====================
@@ -98,7 +108,7 @@ nav a:hover {
 
 .about-layout h1,
 .about-layout h2 {
-    color: var(--secondary-color);
+    color: var(--text-primary);
 }
 
 .about-image {
@@ -134,7 +144,7 @@ nav a:hover {
 
 .cv-page h2,
 .cv-page h1 {
-    color: var(--secondary-color);
+    color: var(--text-primary);
 }
 
 .cv-sidebar {
@@ -151,7 +161,7 @@ nav a:hover {
     height: 180px;
     object-fit: cover;
     border-radius: 50%;
-    border: 3px solid var(--primary-color);
+    border: 3px solid var(--accent-primary);
     margin-bottom: 1rem;
 }
 
@@ -162,7 +172,7 @@ nav a:hover {
 
 .cv-section {
     padding: 1rem 0;
-    border-bottom: 1px solid var(--primary-color);
+    border-bottom: 1px solid var(--border-color);
 }
 
 /* =====================
@@ -175,7 +185,7 @@ nav a:hover {
 }
 
 .portfolio-page h1 {
-    color: var(--secondary-color);
+    color: var(--text-primary);
 }
 
 .portfolio-grid {
@@ -186,7 +196,8 @@ nav a:hover {
 }
 
 .project-card {
-    background: var(--background-color);
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     overflow: hidden;
     display: flex;
@@ -208,9 +219,6 @@ nav a:hover {
     flex: 1;
 }
 
-.project-info a {
-    margin-top: auto;
-}
 
 .tech-list {
     list-style: none;
@@ -222,39 +230,36 @@ nav a:hover {
 }
 
 .tech-list li {
-    background: var(--background-color);
-    color: var(--primary-color);
+    color: var(--text-muted);
     padding: 0.3rem 0.6rem;
     border-radius: 999px;
     font-size: 0.8rem;
-}
-
-.project-info a {
-    color: var(--secondary-color);
-    text-decoration: none;
     font-weight: bold;
 }
 
+.project-info a {
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: auto;
+}
+
 .project-info h2 {
-    color: var(--secondary-color);
+    color: var(--text-primary);
     text-decoration: none;
     font-weight: bold;
 }
 
 .project-info a:hover {
-    background: #2d3347;
+    background: var(--surface-hover);
 }
 
-.tech-list li {
-    color: var(--tetriary-color);
-    font-weight: bold;
-}
 
 /* =====================
    9. Footer
 ===================== */
 .footer h3 {
-    color: var(--secondary-color);
+    color: var(--text-primary);
     font-size: 1.5rem;
 }
 
