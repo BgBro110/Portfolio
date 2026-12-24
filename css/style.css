@@ -15,6 +15,16 @@
 
     --border-color: #334155;
 
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+    --space-4xl: 6rem;
+
+    --radius-card: 12px;
 }
 
 /* =====================
@@ -23,7 +33,7 @@
 body {
     min-height: 100vh;
     margin: 0;
-    padding-top: 3rem;
+    padding-top: var(--space-2xl);
     background-color: var(--background-color);
     text-align: left;
     color: var(--text-secondary);
@@ -54,6 +64,7 @@ h3 {
     color: var(--text-primary);
     line-height: 1.2;
     overflow-wrap: anywhere;
+    margin: 0 0 var(--space-md);
 }
 
 h1 {
@@ -79,6 +90,7 @@ li {
 p {
     max-width: 65ch;
     text-align: left;
+    margin: 0 0 var(--space-md);
 }
 
 /* =====================
@@ -91,6 +103,22 @@ body {
 
 main {
     flex: 1;
+}
+
+/* =====================
+   5. Reusable components
+===================== */
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin-inline: auto;
+    padding-inline: var(--space-md);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
 }
 
 
@@ -124,7 +152,7 @@ nav a {
     color: var(--text-primary);
     font-size: 1rem;
     font-weight: 600;
-    padding: 1rem;
+    padding: var(--space-md);
     display: block;
 }
 
@@ -137,13 +165,11 @@ nav a:hover {
    6. About page
 ===================== */
 .about-layout {
-    padding-left: 2rem;
-    padding-right: 2rem;
     max-width: 900px;
-    margin: 2rem 1rem;
+    margin: var(--space-xl) auto;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: var(--space-md);
     align-items: center;
     text-align: left;
 }
@@ -168,7 +194,7 @@ nav a:hover {
 
 .about-text p {
     line-height: 1.6;
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-md);
     font-size: 1rem;
 }
 
@@ -178,10 +204,7 @@ nav a:hover {
 .cv-page {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 1rem;
+    gap: var(--space-xl);
 }
 
 .cv-page h2,
@@ -195,7 +218,7 @@ nav a:hover {
     align-items: center;
     text-align: left;
     background: var(--background-color);
-    padding: 1.5rem;
+    padding: var(--space-lg);
 }
 
 .cv-photo {
@@ -204,16 +227,16 @@ nav a:hover {
     object-fit: cover;
     border-radius: 50%;
     border: 3px solid var(--accent-primary);
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-md);
 }
 
 .cv-content {
     display: grid;
-    gap: 1.5rem;
+    gap: var(--space-lg);
 }
 
 .cv-section {
-    padding: 1rem 0;
+    padding: var(--space-md) 0;
     border-bottom: 1px solid var(--border-color);
 }
 
@@ -221,9 +244,7 @@ nav a:hover {
    8. Portfolio page
 ===================== */
 .portfolio-page {
-    max-width: 1100px;
-    margin: 4rem auto;
-    padding: 0 1rem;
+    margin-block: var(--space-3xl);
 }
 
 .portfolio-page h1 {
@@ -232,15 +253,15 @@ nav a:hover {
 
 .portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: var(--space-lg);
     align-items: stretch;
 }
 
 .project-card {
     background: var(--surface-color);
     border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border-radius: var(--radius-card);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -255,7 +276,7 @@ nav a:hover {
 }
 
 .project-info {
-    padding: 1rem;
+    padding: var(--space-md);
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -266,14 +287,14 @@ nav a:hover {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--space-sm);
     padding: 0;
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-md);
 }
 
 .tech-list li {
     color: var(--text-muted);
-    padding: 0.3rem 0.6rem;
+    padding: var(--space-xs) var(--space-sm);
     border-radius: 999px;
     font-size: 0.8rem;
     font-weight: bold;
@@ -308,12 +329,12 @@ nav a:hover {
 }
 
 .footer {
-    padding: 1.5rem 1rem;
+    padding: var(--space-lg) var(--space-md);
     text-align: center;
 }
 
 .footer p {
-    margin-inline: auto;
+    margin: 0 auto var(--space-md);
     text-align: center;
 }
 
@@ -321,9 +342,13 @@ nav a:hover {
    10. Media queries
 ===================== */
 @media (min-width: 768px) {
+    .container {
+        padding-inline: var(--space-xl);
+    }
+
     .about-layout {
         grid-template-columns: 2fr 1fr;
-        margin: 4rem auto;
+        margin: var(--space-3xl) auto;
     }
 
     .about-image {
@@ -355,6 +380,14 @@ nav a:hover {
 
     body {
         padding-top: 0;
+    }
+
+    .about-layout {
+        margin-block: var(--space-xl);
+    }
+
+    .portfolio-page {
+        margin-top: var(--space-2xl);
     }
 }
 
